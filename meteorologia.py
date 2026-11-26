@@ -45,3 +45,13 @@ desviacion_tipica_temperaturas_minimas = round(math.sqrt(varianza_temperaturas_m
 temperaturas_medias_con_fecha = dict(zip(fechas, temperaturas_medias))
 primera_semana = list(temperaturas_medias_con_fecha.items())[:7]
 segunda_quincena = list(temperaturas_medias_con_fecha.items())[15:]
+
+variacion_temperatura = [round(abs(temperaturas_medias[i] - temperaturas_medias[i - 1]), 1) for i in range(1, len(temperaturas_medias))]
+mayor_aumento = max(variacion_temperatura)
+mayor_descenso = min(variacion_temperatura)
+
+media_movil = [round(sum(temperaturas_medias[max(0, i - 2): i + 1]) / len(temperaturas_medias[max(0, i - 2): i + 1]), 1) for i in range(len(temperaturas_medias))]
+
+semanas = [temperaturas_medias[i:i + 7] for i in range(0, len(temperaturas_medias), 7)]
+medias_semanales = [round(sum(semana) / len(semana), 1) for semana in semanas]
+

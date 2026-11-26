@@ -51,7 +51,7 @@ print(tupla_temperaturas_maximas) #[(12.8, 55.0), (12.9, 55.2), (12.9, 55.2), (1
 print(tupla_temperaturas_minimas) #[(2.4, 36.3), (2.5, 36.5), (3.0, 37.4), (3.9, 39.0), (3.5, 38.3), (7.4, 45.3), (3.1, 37.6), (3.7, 38.7), (9.2, 48.6), (7.0, 44.6), (9.5, 49.1), (7.1, 44.8), (0.9, 33.6), (-1.1, 30.0), (0.0, 32.0), (2.5, 36.5), (0.0, 32.0), (2.2, 36.0), (1.9, 35.4), (2.4, 36.3), (9.1, 48.4), (10.2, 50.4), (9.4, 48.9), (5.8, 42.4), (6.1, 43.0), (4.1, 39.4), (10.3, 50.5), (6.8, 44.2), (3.2, 37.8), (5.2, 41.4), (3.5, 38.3)]
 
 6. Calcula la variación respecto al día anterior.
-variacion_temperatura = [round(abs(temperatura - temperaturas_medias[indice - 1]), 1) for indice, temperatura in enumerate(temperaturas_medias) if indice > 0]
+variacion_temperatura = [round(abs(temperaturas_medias[i] - temperaturas_medias[i - 1]), 1) for i in range(1, len(temperaturas_medias))]
 print(variacion_temperatura) #[0.2, 0.1, 0.7, 1.4, 0.7, 3.1, 1.2, 4.0, 2.0, 1.7, 1.4, 4.6, 1.7, 0.9, 0.0, 0.1, 0.9, 0.3, 1.2, 5.3, 1.6, 1.8, 2.2, 0.2, 1.1, 3.5, 5.7, 1.0, 0.7, 0.8]
 
 7. Define umbrales para clasificar los días como fríos, templados o cálidos y explica tu decisión.
