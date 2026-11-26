@@ -1,0 +1,36 @@
+1.  Gráfico de líneas: evolución de las temperaturas: el gráfico de líneas es una buena primera opción
+    cuando queremos observar cómo cambian las temperaturas a lo largo del tiempo. Indica título y
+    leyendas. Cada línea de distinto color.
+
+dias = [fecha[-2:] for fecha in fechas]
+plt.plot(dias, temperaturas_medias, label='Temperatura Media')
+plt.plot(dias, temperaturas_maximas, label='Temperatura Máxima')
+plt.plot(dias, temperaturas_minimas, label='Temperatura Mínima')
+plt.xlabel('Dia')
+plt.ylabel('Temperatura')
+plt.title('Evolución de las temperaturas')
+plt.legend()
+plt.show()
+
+2.  Gráfico de barras: comparar temperaturas. Un gráfico de barras permite comparar valores concretos
+    entre categorías, podemos comparar los valores semanales, tanto de la temperatura media, máxima y
+    mínima, usando los datos del apartado 8.
+
+plt.figure(figsize=(13,7))
+ancho_barra = 0.25
+posiciones = list(range(len(medias_semanales)))
+etiquetas_semanas = [f'Semana {i + 1}' for i in posiciones]
+plt.bar([i - ancho_barra for i in posiciones], medias_semanales, ancho_barra, label='Temperatura Media')
+plt.bar(posiciones, maximas_semanales, ancho_barra, label='Temperatura Máxima')
+plt.bar([i + ancho_barra for i in posiciones], minimas_semanales, ancho_barra, label='Temperatura Mínima')
+plt.xticks(posiciones, etiquetas_semanas)
+plt.xlabel('Semanas')
+plt.ylabel('Temperaturas')
+plt.title('Temperaturas semanales')
+plt.legend()
+plt.show()
+
+3.  Histograma: distribución de las temperaturas. El histograma permite estudiar cómo se distribuyen los
+    valores. En lugar de centrarnos en qué día se registró una temperatura, observamos qué intervalos de
+    temperatura son más frecuentes
+

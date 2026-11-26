@@ -1,5 +1,6 @@
 import requests
 import math
+import matplotlib.pyplot as plt
 
 url = "https://archive-api.open-meteo.com/v1/archive"
 parametros = {
@@ -52,6 +53,10 @@ mayor_descenso = min(variacion_temperatura)
 
 media_movil = [round(sum(temperaturas_medias[max(0, i - 2): i + 1]) / len(temperaturas_medias[max(0, i - 2): i + 1]), 1) for i in range(len(temperaturas_medias))]
 
-semanas = [temperaturas_medias[i:i + 7] for i in range(0, len(temperaturas_medias), 7)]
-medias_semanales = [round(sum(semana) / len(semana), 1) for semana in semanas]
+semanas_medias = [temperaturas_medias[i:i + 7] for i in range(0, len(temperaturas_medias), 7)]
+medias_semanales = [round(sum(semana) / len(semana), 1) for semana in semanas_medias]
+semanas_maximas = [temperaturas_maximas[i:i + 7] for i in range(0, len(temperaturas_maximas), 7)]
+semanas_minimas = [temperaturas_minimas[i:i + 7] for i in range(0, len(temperaturas_minimas), 7)]
+maximas_semanales = [round(sum(semana) / len(semana), 1) for semana in semanas_maximas]
+minimas_semanales = [round(sum(semana) / len(semana), 1) for semana in semanas_minimas]
 
