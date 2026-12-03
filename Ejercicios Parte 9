@@ -34,3 +34,11 @@ plt.show()
     valores. En lugar de centrarnos en qué día se registró una temperatura, observamos qué intervalos de
     temperatura son más frecuentes
 
+plt.hist(temperaturas_medias, bins=10, alpha=0.5, label='Temperaturas Medias')
+plt.hist(temperaturas_maximas, bins=10, alpha=0.5, label='Temperaturas Máximas')
+plt.hist(temperaturas_minimas, bins=10, alpha=0.5, label='Temperaturas Mínimas')
+plt.xlabel('Temperatura (°C)')
+plt.ylabel('Frecuencia')
+plt.title('Histograma de Temperaturas')
+plt.legend()
+plt.show()
