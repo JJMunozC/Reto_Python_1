@@ -1,6 +1,7 @@
 import requests
 import math
 import matplotlib.pyplot as plt
+import sys
 
 url = "https://archive-api.open-meteo.com/v1/archive"
 parametros = {
@@ -11,9 +12,28 @@ parametros = {
     "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min",
     "timezone": "Europe/Madrid",
 }
-respuesta = requests.get(url, params=parametros, timeout=30)
-respuesta.raise_for_status()
-datos = respuesta.json()
+try:
+    respuesta = requests.get(url, params=parametros, timeout=30)
+    respuesta.raise_for_status()
+    datos = respuesta.json()
+except requests.exceptions.Timeout as error:
+    print(f"La solicitud a la API agotó el tiempo de espera: {error}")
+    sys.exit(1)
+except requests.exceptions.ConnectionError as error:
+    print(f"No se pudo establecer conexión con la API: {error}")
+    sys.exit(1)
+except requests.exceptions.HTTPError as error:
+    codigo = error.response.status_code if error.response is not None else "desconocido"
+    print(f"La API respondió con un error HTTP ({codigo}): {error}")
+    sys.exit(1)
+except requests.exceptions.RequestException as error:
+    print(f"Se produjo un error al realizar la petición a la API: {error}")
+    sys.exit(1)
+
+if "daily" not in datos:
+    print("La respuesta de la API no contiene la clave 'daily'.")
+    sys.exit(1)
+
 temperaturas_medias = datos['daily']["temperature_2m_mean"]
 temperaturas_maximas = datos['daily']["temperature_2m_max"]
 temperaturas_minimas = datos['daily']["temperature_2m_min"]
