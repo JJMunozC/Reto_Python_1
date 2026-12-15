@@ -2,6 +2,7 @@
     cuando queremos observar cómo cambian las temperaturas a lo largo del tiempo. Indica título y
     leyendas. Cada línea de distinto color.
 
+plt.figure(figsize=(13,7))
 dias = [fecha[-2:] for fecha in fechas]
 plt.plot(dias, temperaturas_medias, label='Temperatura Media')
 plt.plot(dias, temperaturas_maximas, label='Temperatura Máxima')
@@ -34,6 +35,7 @@ plt.show()
     valores. En lugar de centrarnos en qué día se registró una temperatura, observamos qué intervalos de
     temperatura son más frecuentes
 
+plt.figure(figsize=(13,7))
 plt.hist(temperaturas_medias, bins=10, alpha=0.5, label='Temperaturas Medias')
 plt.hist(temperaturas_maximas, bins=10, alpha=0.5, label='Temperaturas Máximas')
 plt.hist(temperaturas_minimas, bins=10, alpha=0.5, label='Temperaturas Mínimas')
@@ -42,3 +44,22 @@ plt.ylabel('Frecuencia')
 plt.title('Histograma de Temperaturas')
 plt.legend()
 plt.show()
+
+4.  Diagrama de dispersión: relación entre temperaturas máximas y mínimas. Intenta obtener conclusiones
+    de la posible relación entre ambas variables. ¿Se podría predecir la temperatura máxima de un día
+    conocida la temperatura mínima?
+
+plt.figure(figsize=(13,7))
+plt.scatter(temperaturas_maximas, temperaturas_minimas)
+plt.title("Diagrama de dispersión")
+plt.xlabel("Temperaturas máximas")
+plt.ylabel("Temperaturas mínimas")
+plt.grid()
+plt.show()
+
+
+El gráfico de lineas me parece la mejor opción para la evolución de las temperaturas, puesto que te muestra mínimas, máximas y medias 
+a lo largo de todo el mes.
+- El gráfico de barras es buena alternativa, pero al ser medias semanales no tiene en cuenta variaciones entre dias.
+- El histograma solo nos muestra cuanto se repiten las temperaturas asi que no sirve para comprobar la evolución a lo largo del mes.
+- El diagrama de dispersión solo muestra la relación entre temperaturas máximas y mínimas, tampoco sirve para la evolución a lo largo del mes.
